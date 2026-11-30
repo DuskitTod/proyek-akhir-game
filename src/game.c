@@ -22,7 +22,7 @@ static int tentukanLompatan(const Player *p) {
 static void prolog(void) {
     gfx_scene_set(GFX_SC_PROLOG);
     bersihkanLayar();
-    printf("=== KISAH DI TANAH PERBATASAN ===\n\n");
+    printf("=== SYNTAX ODYSSEY ===\n\n");
     printf("Kamu membuka mata di tepi hutan yang diselimuti kabut pekat. Tanpa ingatan, tanpa nama, tanpa harta.\n");
     printf("Obor-obor desa terdekat berkedip lemah di kejauhan, dan di balik pepohonan sesuatu mengawasimu.\n\n");
     printf("[Tutorial]\n");

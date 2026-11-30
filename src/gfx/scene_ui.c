@@ -316,8 +316,8 @@ void title_draw(void) {
     fx_draw_mist(1.2f);
     actor_draw(&tHero);
     fx_draw_particles();
-    ui_title("KISAH DI", VW / 2, 30, 3, (Color){214, 206, 224, 255}, (Color){70, 50, 100, 255});
-    ui_title("TANAH PERBATASAN", VW / 2, 66, 4, C_GOLD, (Color){150, 40, 50, 255});
+    ui_title("SYNTAX", VW / 2, 30, 3, (Color){214, 206, 224, 255}, (Color){70, 50, 100, 255});
+    ui_title("ODYSSES", VW / 2, 66, 4, C_GOLD, (Color){150, 40, 50, 255});
     if (tcontrols) {
         static const char *ln[] = {"Panah / W A S D   : pindah pilihan", "Enter / Z / Spasi  : konfirmasi, lewati teks",
                                    "Esc / X            : kembali, atau jeda", "F11                : layar penuh"};
