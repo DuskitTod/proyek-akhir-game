@@ -5,6 +5,7 @@
 #include <math.h>
 #include "gfx_ui.h"
 #include "audio.h"
+#include "../version.h"
 
 static struct {
     unsigned revealedAbs; float chars, acc;
@@ -85,7 +86,7 @@ void draw_stat_hud(const GfxView *v) {
     static const int ico[JUMLAH_STAT] = {ICO_HEART, ICO_MIND, ICO_COIN, ICO_STAR};
     static const Color col[JUMLAH_STAT] = {{212, 58, 68, 255}, {160, 104, 224, 255}, {232, 186, 62, 255}, {88, 156, 236, 255}};
     static const int eqIco[3] = {ICO_SWORD, ICO_ARMOR, ICO_AMULET};
-    static const int poIco[3] = {ICO_POTION_R, ICO_POTION_O, ICO_POTION_G};
+    static const int poIco[JUMLAH_RAMUAN] = {ICO_POTION_R, ICO_POTION_O, ICO_POTION_G, ICO_POTION_C, ICO_POTION_P};
     const Player *p = &v->p; int i;
     ui_panel(4, 4, 632, 44);
     ui_text_shadow("UMUR", 12, 8, ui_fs(), C_DIM);
@@ -100,18 +101,18 @@ void draw_stat_hud(const GfxView *v) {
     ui_text_shadow(TextFormat("%d/%d", p->energi, p->energiMaks), 84, 31, ui_fs(), p->energi > 0 ? C_TEXT : C_DIM);
     ui_icon(ICO_KARMA, 140, 27);
     ui_text_shadow(TextFormat("%+d", p->karma), 158, 31, ui_fs(), C_TEXT);
-    for (i = 0; i < 3; i++) {
-        int x = 214 + i * 46;
+    for (i = 0; i < JUMLAH_RAMUAN; i++) {
+        int x = 196 + i * 37;
         ui_icon(poIco[i], x, 27);
         ui_text_shadow(TextFormat("x%d", p->ramuan[i]), x + 17, 31, ui_fs(), p->ramuan[i] > 0 ? C_TEXT : C_DIM);
     }
     for (i = 0; i < 3; i++) {
-        int x = 358 + i * 52;
+        int x = 388 + i * 50;
         ui_icon(eqIco[i], x, 27);
         ui_text_shadow(p->levelEq[i] >= 0 ? TextFormat("Lv%d", p->levelEq[i]) : "-", x + 17, 31, ui_fs(), p->levelEq[i] >= 0 ? C_TEXT : C_DIM);
     }
-    if (p->bonusEnergi > 0) ui_text_shadow(TextFormat("Latih +%d", p->bonusEnergi), 520, 31, ui_fs(), C_GREEN);
-    if (p->buffKarma > 0)   ui_text_shadow("LUCK", 590, 31, ui_fs(), C_GREEN);
+    if (p->bonusEnergi > 0) ui_text_shadow(TextFormat("Latih +%d", p->bonusEnergi), 540, 31, ui_fs(), C_GREEN);
+    if (p->buffKarma > 0)   ui_text_shadow("LUCK", 596, 31, ui_fs(), C_GREEN);
 }
 
 /* ------------------------------------------------------------ util tampilan */
@@ -316,17 +317,20 @@ void title_draw(void) {
     fx_draw_mist(1.2f);
     actor_draw(&tHero);
     fx_draw_particles();
-    ui_title("SYNTAX", VW / 2, 30, 3, (Color){214, 206, 224, 255}, (Color){70, 50, 100, 255});
-    ui_title("ODYSSES", VW / 2, 66, 4, C_GOLD, (Color){150, 40, 50, 255});
+    ui_title(GAME_TITLE_MAIN, VW / 2, 22, 4, C_GOLD, (Color){150, 40, 50, 255});
+    ui_title(GAME_SUBTITLE, VW / 2, 68, 2, (Color){214, 206, 224, 255}, (Color){70, 50, 100, 255});
+    ui_text_center(GAME_TAGLINE, VW / 2, 100, ui_fs(), (Color){200, 170, 120, 255});
+    ui_text_shadow(TextFormat("v%s", GAME_VERSION), VW - 8 - ui_text_w(TextFormat("v%s", GAME_VERSION), ui_fs()), VH - 14, ui_fs(), C_DIM);
     if (tcontrols) {
         static const char *ln[] = {"Panah / W A S D   : pindah pilihan", "Enter / Z / Spasi  : konfirmasi, lewati teks",
-                                   "Esc / X            : kembali, atau jeda", "F11                : layar penuh"};
-        ui_panel(150, 150, 340, 130);
-        ui_text_center("KONTROL", VW / 2, 158, ui_fs(), C_GOLD);
-        for (i = 0; i < 4; i++) ui_text_shadow(ln[i], 164, 180 + i * 16, ui_fs(), C_TEXT);
-        ui_text_center("[Enter] kembali", VW / 2, 262, ui_fs(), C_DIM);
+                                   "Esc / X            : kembali, atau jeda", "J                  : buka Jurnal",
+                                   "M  /  -  =         : mute / volume", "F11                : layar penuh"};
+        ui_panel(140, 128, 360, 156);
+        ui_text_center("KONTROL", VW / 2, 136, ui_fs(), C_GOLD);
+        for (i = 0; i < 6; i++) ui_text_shadow(ln[i], 154, 156 + i * 16, ui_fs(), C_TEXT);
+        ui_text_center("[Enter] kembali", VW / 2, 266, ui_fs(), C_DIM);
     } else {
-        ui_panel(230, 190, 180, 92);
+        ui_panel(230, 190, 180, 92);   /* menu utama */
         for (i = 0; i < 3; i++) {
             int y = 204 + i * 24, sel = (i == tsel);
             ui_text_center(items[i], VW / 2, y, ui_fs(), sel ? C_GOLD : C_TEXT);

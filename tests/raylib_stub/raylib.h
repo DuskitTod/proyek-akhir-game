@@ -16,7 +16,7 @@ enum { FLAG_VSYNC_HINT = 0x40, FLAG_WINDOW_RESIZABLE = 0x4 };
 enum { TEXTURE_FILTER_POINT = 0 };
 enum { BLEND_ALPHA = 0, BLEND_ADDITIVE = 1, BLEND_MULTIPLIED = 2 };
 enum { LOG_WARNING = 4 };
-enum { KEY_NULL = 0, KEY_SPACE = 32, KEY_EQUAL = 61, KEY_MINUS = 45, KEY_M = 77, KEY_A = 65, KEY_D = 68, KEY_S = 83, KEY_W = 87, KEY_X = 88, KEY_Z = 90,
+enum { KEY_NULL = 0, KEY_SPACE = 32, KEY_EQUAL = 61, KEY_MINUS = 45, KEY_M = 77, KEY_J = 74, KEY_A = 65, KEY_D = 68, KEY_S = 83, KEY_W = 87, KEY_X = 88, KEY_Z = 90,
        KEY_ESCAPE = 256, KEY_ENTER = 257, KEY_RIGHT = 262, KEY_LEFT = 263, KEY_DOWN = 264, KEY_UP = 265, KEY_F11 = 300 };
 void InitWindow(int w, int h, const char *title); void CloseWindow(void); bool WindowShouldClose(void);
 void SetConfigFlags(unsigned int f); void SetWindowMinSize(int w, int h); void SetExitKey(int k); void SetTargetFPS(int fps);

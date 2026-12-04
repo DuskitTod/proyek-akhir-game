@@ -1,0 +1,20 @@
+PERINGATAN: simpul 35 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 100 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 104 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 108 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 200 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 204 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 208 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 300 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 304 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 308 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 400 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 404 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 408 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 500 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 504 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 508 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 600 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 604 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+PERINGATAN: simpul 608 tanpa anak berenergi 0 (pemain tetap bisa 'kembali').
+Ringkasan pohon: 159 aksi, 0 galat, 19 peringatan.

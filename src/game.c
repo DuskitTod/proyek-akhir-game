@@ -5,6 +5,8 @@
 #include "ending.h"
 #include "combat.h"
 #include "util.h"
+#include "story.h"
+#include "version.h"
 
 #define BIAYA_HIDUP 3
 #define PEMULIHAN_TAHUNAN 10
@@ -22,7 +24,8 @@ static int tentukanLompatan(const Player *p) {
 static void prolog(void) {
     gfx_scene_set(GFX_SC_PROLOG);
     bersihkanLayar();
-    printf("=== SYNTAX ODYSSEY ===\n\n");
+    printf("=== %s ===\n", GAME_TITLE_MAIN);
+    printf("%s\n\n", GAME_SUBTITLE);
     printf("Kamu membuka mata di tepi hutan yang diselimuti kabut pekat. Tanpa ingatan, tanpa nama, tanpa harta.\n");
     printf("Obor-obor desa terdekat berkedip lemah di kejauhan, dan di balik pepohonan sesuatu mengawasimu.\n\n");
     printf("[Tutorial]\n");
@@ -47,9 +50,15 @@ static Ending jalankanTahun(Player *p) {
 
     for (hari = 1; hari <= HARI_AKSI; hari++) {
         resetEnergiHarian(p);
+#ifndef NO_V53
+        storyHariBaru(p, 1, hari);
+#endif
         gfx_scene_set(GFX_SC_DAY);
         bersihkanLayar();
         printf("######## UMUR %d | Hari Aksi %d/%d ########", p->umur, hari, HARI_AKSI);
+#ifndef NO_V53
+        storyLaporHari(p);
+#endif
         while (p->energi > 0) {
             tampilStatus(p);
             if (jalankanAksiKerja(p)) break;
@@ -61,9 +70,15 @@ static Ending jalankanTahun(Player *p) {
 
     for (hari = 1; hari <= HARI_ACAK; hari++) {
         resetEnergiHarian(p);
+#ifndef NO_V53
+        storyHariBaru(p, 0, hari);
+#endif
         gfx_scene_set(GFX_SC_RANDOM);
         bersihkanLayar();
         printf("######## UMUR %d | Hari Acak %d/%d ########", p->umur, hari, HARI_ACAK);
+#ifndef NO_V53
+        storyLaporHari(p);
+#endif
         tampilStatus(p);
         jalankanWaktuLuang(p);
         e = cekGagal(p);
@@ -81,10 +96,23 @@ static Ending jalankanTahun(Player *p) {
         tungguEnter();
     }
 
+#ifndef NO_V53
+    {   /* pemulihan tahunan diperkuat jalur Akar, Kawan Desa, dan Lentera (tingkat 0 = tak ada efek) */
+        int pulih = PEMULIHAN_TAHUNAN + storyPulihTahunan(p), mental = storyMentalTahunan(p);
+        ubahStat(p, STAT_KEKAYAAN, -BIAYA_HIDUP);
+        ubahStat(p, STAT_KESEHATAN, pulih);
+        if (mental > 0) ubahStat(p, STAT_MENTAL, mental);
+        printf("\nAkhir tahun: Kekayaan -%d (biaya hidup), Kesehatan +%d (pulih)", BIAYA_HIDUP, pulih);
+        if (mental > 0) printf(", Mental +%d", mental);
+        printf(".\n");
+        storyCatat("Akhir tahun, umur %d: Kesehatan %d, Mental %d, emas %d.", p->umur, p->stat[STAT_KESEHATAN], p->stat[STAT_MENTAL], p->stat[STAT_KEKAYAAN]);
+    }
+#else
     ubahStat(p, STAT_KEKAYAAN, -BIAYA_HIDUP);
     ubahStat(p, STAT_KESEHATAN, PEMULIHAN_TAHUNAN);
     printf("\nAkhir tahun: Kekayaan -%d (biaya hidup), Kesehatan +%d (pulih).\n",
            BIAYA_HIDUP, PEMULIHAN_TAHUNAN);
+#endif
     tungguEnter();
     return cekGagal(p);
 }
@@ -111,6 +139,9 @@ void jalankanGame(void) {
 
     inisialisasiPlayer(&p);
     gfx_attach(&p);
+#ifndef NO_V53
+    storyMulai(&p);
+#endif
     prolog();
     p.umur = 1;
     gfx_debug_setup(&p);   /* no-op kecuali build uji visual */
@@ -123,6 +154,9 @@ void jalankanGame(void) {
 #endif
         if (e == ENDING_NONE) e = cekMenang(&p); /* baru aktif di umur 106 */
     }
+#ifndef NO_V53
+    storyEnding(&p, (int)e);
+#endif
     gfx_ending((int)e);
     bersihkanLayar();
     tampilStatus(&p);

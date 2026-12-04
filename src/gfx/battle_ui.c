@@ -169,8 +169,8 @@ static void step_timeline(const GfxView *v, float dt) {
         blackout = clamp01((t - 0.5f) / 1.0f) * 0.55f;
         break;
     case GFX_EV_POTION: {
-        static const Color pc[3] = {{110, 230, 140, 255}, {255, 160, 60, 255}, {170, 120, 240, 255}};
-        int k = TL.e.a >= 0 && TL.e.a < 3 ? TL.e.a : 0;
+        static const Color pc[5] = {{110, 230, 140, 255}, {255, 160, 60, 255}, {170, 120, 240, 255}, {90, 220, 240, 255}, {240, 150, 200, 255}};
+        int k = TL.e.a >= 0 && TL.e.a < 5 ? TL.e.a : 0;
         if (!TL.hit) {
             TL.hit = 1; g_hero.flash = 0.9f; g_hero.flashCol = pc[k]; audio_sfx(SFX_POTION);
             fx_sheet(FX_HEAL, g_hero.x, g_hero.y - 30, 0, pc[k], 1.3f);
@@ -303,7 +303,7 @@ static void draw_player_panel(const GfxView *v) {
     const Player *p = &v->p; int x = 6, y = 232, i, nw;
     char num[24];
     static const int eqIco[3] = {ICO_SWORD, ICO_ARMOR, ICO_AMULET};
-    static const int poIco[3] = {ICO_POTION_R, ICO_POTION_O, ICO_POTION_G};
+    static const int poIco[JUMLAH_RAMUAN] = {ICO_POTION_R, ICO_POTION_O, ICO_POTION_G, ICO_POTION_C, ICO_POTION_P};
     ui_panel(x, y, 206, 122);
     ui_text_shadow("KAMU", x + 8, y + 6, ui_fs(), C_GOLD);
     ui_text_shadow(TextFormat("Umur %d", p->umur), x + 206 - 8 - ui_text_w(TextFormat("Umur %d", p->umur), ui_fs()), y + 6, ui_fs(), C_DIM);
@@ -321,8 +321,8 @@ static void draw_player_panel(const GfxView *v) {
         ui_icon(eqIco[i], ex, y + 58);
         ui_text_shadow(p->levelEq[i] >= 0 ? TextFormat("Lv%d", p->levelEq[i]) : "-", ex + 18, y + 62, ui_fs(), p->levelEq[i] >= 0 ? C_TEXT : C_DIM);
     }
-    for (i = 0; i < 3; i++) {
-        int px = x + 8 + i * 64;
+    for (i = 0; i < JUMLAH_RAMUAN; i++) {
+        int px = x + 8 + i * 39;
         ui_icon(poIco[i], px, y + 78);
         ui_text_shadow(TextFormat("x%d", p->ramuan[i]), px + 18, y + 82, ui_fs(), p->ramuan[i] > 0 ? C_TEXT : C_DIM);
     }

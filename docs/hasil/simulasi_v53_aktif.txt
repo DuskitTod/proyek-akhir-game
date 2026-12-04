@@ -1,0 +1,60 @@
+=== SIMULASI GAMEPLAY (50 game per kebijakan; versi dengan V5.3 + Duskit) ===
+
+[kebijakan ACAK0] n=50
+  tamat (umur>=106): 0/50  | gagal: kesehatan 18, mental 0, miskin 32
+  ending umum: mandiri 0, komunitas 0, bertahan 0 | ending jalur: 0 0 0 0 0 0
+  boss dikalahkan (Alfa/Kepala/Naga/Duskit): 6/0/0/0 | umur rata2 11.0
+  prompt rata2 120, maks 351 | kunjungan hub 0 | tingkat jalur rata2 0.02 | flag rata2 0.9 | poin jalur maks 6
+  jurnal rata2 2759 B, maks 6368 B, penuh 0 | pelanggaran batas stat/inventory 0 | SOFTLOCK 0
+
+[kebijakan CERITA0] n=50
+  tamat (umur>=106): 13/50  | gagal: kesehatan 35, mental 0, miskin 2
+  ending umum: mandiri 0, komunitas 0, bertahan 4 | ending jalur: 0 7 2 0 0 0
+  boss dikalahkan (Alfa/Kepala/Naga/Duskit): 49/49/46/13 | umur rata2 102.6
+  prompt rata2 499, maks 572 | kunjungan hub 4244 | tingkat jalur rata2 4.88 | flag rata2 11.4 | poin jalur maks 99
+  jurnal rata2 33151 B, maks 37978 B, penuh 0 | pelanggaran batas stat/inventory 0 | SOFTLOCK 0
+
+[kebijakan JALUR jalur=0] n=50
+  tamat (umur>=106): 5/50  | gagal: kesehatan 43, mental 0, miskin 2
+  ending umum: mandiri 0, komunitas 0, bertahan 1 | ending jalur: 1 3 0 0 0 0
+  boss dikalahkan (Alfa/Kepala/Naga/Duskit): 48/48/45/5 | umur rata2 101.0
+  prompt rata2 525, maks 628 | kunjungan hub 4394 | tingkat jalur rata2 3.44 | flag rata2 9.3 | poin jalur maks 99
+  jurnal rata2 35091 B, maks 43127 B, penuh 0 | pelanggaran batas stat/inventory 0 | SOFTLOCK 0
+
+[kebijakan JALUR jalur=1] n=50
+  tamat (umur>=106): 0/50  | gagal: kesehatan 42, mental 0, miskin 8
+  ending umum: mandiri 0, komunitas 0, bertahan 0 | ending jalur: 0 0 0 0 0 0
+  boss dikalahkan (Alfa/Kepala/Naga/Duskit): 43/42/42/0 | umur rata2 90.8
+  prompt rata2 457, maks 585 | kunjungan hub 3719 | tingkat jalur rata2 0.94 | flag rata2 5.8 | poin jalur maks 99
+  jurnal rata2 28681 B, maks 37489 B, penuh 0 | pelanggaran batas stat/inventory 0 | SOFTLOCK 0
+
+[kebijakan JALUR jalur=2] n=50
+  tamat (umur>=106): 0/50  | gagal: kesehatan 49, mental 0, miskin 1
+  ending umum: mandiri 0, komunitas 0, bertahan 0 | ending jalur: 0 0 0 0 0 0
+  boss dikalahkan (Alfa/Kepala/Naga/Duskit): 49/49/30/0 | umur rata2 96.5
+  prompt rata2 518, maks 602 | kunjungan hub 4691 | tingkat jalur rata2 0.48 | flag rata2 5.8 | poin jalur maks 99
+  jurnal rata2 32325 B, maks 37095 B, penuh 0 | pelanggaran batas stat/inventory 0 | SOFTLOCK 0
+
+[kebijakan JALUR jalur=3] n=50
+  tamat (umur>=106): 6/50  | gagal: kesehatan 42, mental 0, miskin 2
+  ending umum: mandiri 0, komunitas 0, bertahan 1 | ending jalur: 0 3 1 1 0 0
+  boss dikalahkan (Alfa/Kepala/Naga/Duskit): 48/48/45/6 | umur rata2 100.8
+  prompt rata2 543, maks 637 | kunjungan hub 4487 | tingkat jalur rata2 2.88 | flag rata2 8.9 | poin jalur maks 99
+  jurnal rata2 37333 B, maks 45810 B, penuh 0 | pelanggaran batas stat/inventory 0 | SOFTLOCK 0
+
+[kebijakan JALUR jalur=4] n=50
+  tamat (umur>=106): 1/50  | gagal: kesehatan 48, mental 0, miskin 1
+  ending umum: mandiri 0, komunitas 0, bertahan 1 | ending jalur: 0 0 0 0 0 0
+  boss dikalahkan (Alfa/Kepala/Naga/Duskit): 49/49/37/1 | umur rata2 99.2
+  prompt rata2 483, maks 569 | kunjungan hub 4087 | tingkat jalur rata2 1.86 | flag rata2 7.7 | poin jalur maks 99
+  jurnal rata2 31745 B, maks 39995 B, penuh 0 | pelanggaran batas stat/inventory 0 | SOFTLOCK 0
+
+[kebijakan JALUR jalur=5] n=50
+  tamat (umur>=106): 9/50  | gagal: kesehatan 38, mental 0, miskin 3
+  ending umum: mandiri 0, komunitas 0, bertahan 0 | ending jalur: 0 2 1 0 0 6
+  boss dikalahkan (Alfa/Kepala/Naga/Duskit): 48/47/45/9 | umur rata2 99.7
+  prompt rata2 522, maks 619 | kunjungan hub 4535 | tingkat jalur rata2 2.50 | flag rata2 8.6 | poin jalur maks 99
+  jurnal rata2 34022 B, maks 39529 B, penuh 0 | pelanggaran batas stat/inventory 0 | SOFTLOCK 0
+
+CAKUPAN registry: 142/159 aksi pernah dijalankan (89%)
+RINGKASAN: softlock=0, pelanggaran invarian=0

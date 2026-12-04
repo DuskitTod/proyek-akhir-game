@@ -1,0 +1,57 @@
+##### V53 strategi=hati
+runs 1000  macet 0  langkah rata2 337 maks 703  buku rata2 51883 maks 82573
+ending 1  Tubuh yang Menyerah            586
+ending 2  Pikiran yang Runtuh            0
+ending 3  Jatuh dan Terlupakan           117
+ending 4  Hidup Mandiri Seimbang         0
+ending 5  Membaur Menjadi Rakyat Biasa   64
+ending 6  Hidup Panjang yang Biasa       8
+ending 7  Pedang yang Menjaga            10
+ending 8  Tangan yang Menyembuhkan       85
+ending 9  Kitab untuk Generasi           102
+ending 10 Pasar yang Hidup               5
+ending 11 Jejak yang Tak Hilang          15
+ending 12 Nyala yang Tak Padam           8
+umur akhir rata2 86.4 | stat akhir rata2: Kes 33.2 Men 99.5 Emas 77.2 Rep 97.7
+penyebab gagal: musuh 0, boss 586, aksi/kejadian 0, kemiskinan 117, tekanan batin 0
+combat: mulai 3346, menang 2463, kabur 55, damai 241 | dmg musuh 2824, dmg boss 217386 | pemulihan pasca-combat HP 28173
+damage rata2 per combat MENANG: biasa 9.0 (n=273) boss 67.1 (n=2190)
+ramuan: dipakai 2732, ditolak (tanpa efek) 0 | buku penuh 0 | langkah tak valid ditolak 15
+##### V53 strategi=belanja
+runs 1000  macet 0  langkah rata2 458 maks 644  buku rata2 59568 maks 72989
+ending 1  Tubuh yang Menyerah            0
+ending 2  Pikiran yang Runtuh            0
+ending 3  Jatuh dan Terlupakan           129
+ending 4  Hidup Mandiri Seimbang         0
+ending 5  Membaur Menjadi Rakyat Biasa   142
+ending 6  Hidup Panjang yang Biasa       496
+ending 7  Pedang yang Menjaga            4
+ending 8  Tangan yang Menyembuhkan       59
+ending 9  Kitab untuk Generasi           153
+ending 10 Pasar yang Hidup               1
+ending 11 Jejak yang Tak Hilang          10
+ending 12 Nyala yang Tak Padam           6
+umur akhir rata2 99.9 | stat akhir rata2: Kes 93.0 Men 99.6 Emas 24.0 Rep 99.1
+penyebab gagal: musuh 0, boss 0, aksi/kejadian 0, kemiskinan 129, tekanan batin 0
+combat: mulai 3234, menang 3036, kabur 38, damai 159 | dmg musuh 1282, dmg boss 130535 | pemulihan pasca-combat HP 35660
+damage rata2 per combat MENANG: biasa 5.5 (n=197) boss 46.0 (n=2839)
+ramuan: dipakai 1875, ditolak (tanpa efek) 0 | buku penuh 0 | langkah tak valid ditolak 0
+##### V53 strategi=acak
+runs 1000  macet 0  langkah rata2 363 maks 769  buku rata2 52643 maks 86143
+ending 1  Tubuh yang Menyerah            700
+ending 2  Pikiran yang Runtuh            0
+ending 3  Jatuh dan Terlupakan           111
+ending 4  Hidup Mandiri Seimbang         0
+ending 5  Membaur Menjadi Rakyat Biasa   24
+ending 6  Hidup Panjang yang Biasa       10
+ending 7  Pedang yang Menjaga            4
+ending 8  Tangan yang Menyembuhkan       52
+ending 9  Kitab untuk Generasi           80
+ending 10 Pasar yang Hidup               4
+ending 11 Jejak yang Tak Hilang          8
+ending 12 Nyala yang Tak Padam           7
+umur akhir rata2 83.7 | stat akhir rata2: Kes 22.8 Men 99.7 Emas 76.0 Rep 98.2
+penyebab gagal: musuh 0, boss 700, aksi/kejadian 0, kemiskinan 111, tekanan batin 0
+combat: mulai 3279, menang 2115, kabur 237, damai 227 | dmg musuh 2195, dmg boss 214630 | pemulihan pasca-combat HP 25869
+damage rata2 per combat MENANG: biasa 10.6 (n=47) boss 66.2 (n=2068)
+ramuan: dipakai 5884, ditolak (tanpa efek) 11297 | buku penuh 0 | langkah tak valid ditolak 17

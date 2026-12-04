@@ -21,7 +21,7 @@ static int tentukanLompatan(const Player *p) {
 
 static void prolog(void) {
     bersihkanLayar();
-    printf("=== SYNTAX ODYSSEY ===\n\n");
+    printf("=== KISAH DI TANAH PERBATASAN ===\n\n");
     printf("Kamu membuka mata di tepi hutan. Tanpa ingatan, tanpa nama, tanpa harta.\n");
     printf("Desa terdekat terlihat samar di kejauhan.\n\n");
     printf("[Tutorial]\n");

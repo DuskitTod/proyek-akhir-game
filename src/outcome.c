@@ -18,3 +18,5 @@ Outcome tentukanOutcome(int karma, int bonus) {
 
 const char *namaOutcome(Outcome o) { return NAMA[o]; }
 int deltaOutcome(Outcome o)        { return DELTA[o]; }
+
+int outcomeBagus(Outcome o) { return o == OUT_SANGAT_UNTUNG || o == OUT_UNTUNG; }

@@ -4,6 +4,7 @@
 #include "outcome.h"
 #include "util.h"
 #include "shop.h"
+#include "story.h"
 
 #define JUMLAH_AKSI 6
 
@@ -75,19 +76,25 @@ int jalankanAksiKerja(Player *p) {
     }
 
     while (1) {
+        int ix = jumlahTersedia + 1, ixCerita = 0, ixToko, ixTempa, ixRamuan, ixAkhir;
+#ifndef NO_V53
+        if (p->energi >= 1 && storyHubTersedia(p)) ixCerita = ix++;   /* kartu cerita jalur hidup (registry V5.3) */
+#endif
+        ixToko = ix++; ixTempa = ix++; ixRamuan = ix++; ixAkhir = ix++;
         printf("\nPilih aktivitas (Energi tersedia: %d/%d):\n", p->energi, p->energiMaks);
         for (i = 0; i < jumlahTersedia; i++) {
             a = &DAFTAR_AKSI[indeksAksi[i]];
             printf("%d. %s [Energi -%d]\n", i + 1, a->nama, a->biayaEnergi);
         }
-        printf("%d. Toko\n%d. Pandai Besi\n%d. Pakai Ramuan\n%d. Akhiri hari\n",
-               jumlahTersedia + 1, jumlahTersedia + 2, jumlahTersedia + 3, jumlahTersedia + 4);
+        if (ixCerita) printf("%d. Menjalani kisah hari ini (jalur hidup)\n", ixCerita);
+        printf("%d. Toko\n%d. Pandai Besi\n%d. Pakai Ramuan\n%d. Akhiri hari\n", ixToko, ixTempa, ixRamuan, ixAkhir);
 
-        pilih = bacaAngka(1, jumlahTersedia + 4);
-        if (pilih == jumlahTersedia + 1) { gfx_push(GFX_SC_SHOP); bukaToko(p); gfx_pop(); continue; }
-        if (pilih == jumlahTersedia + 2) { gfx_push(GFX_SC_SMITH); bukaPandaiBesi(p); gfx_pop(); continue; }
-        if (pilih == jumlahTersedia + 3) { pakaiRamuan(p, 0); continue; }
-        if (pilih == jumlahTersedia + 4) { printf("Kamu mengakhiri hari ini.\n"); return 1; }
+        pilih = bacaAngka(1, ixAkhir);
+        if (ixCerita && pilih == ixCerita) { if (storyHub(p)) return 0; continue; }
+        if (pilih == ixToko)   { gfx_push(GFX_SC_SHOP); bukaToko(p); gfx_pop(); continue; }
+        if (pilih == ixTempa)  { gfx_push(GFX_SC_SMITH); bukaPandaiBesi(p); gfx_pop(); continue; }
+        if (pilih == ixRamuan) { pakaiRamuan(p, 0); continue; }
+        if (pilih == ixAkhir)  { printf("Kamu mengakhiri hari ini.\n"); return 1; }
 
         a = &DAFTAR_AKSI[indeksAksi[pilih - 1]];
         if (p->energi >= a->biayaEnergi) break;
@@ -123,12 +130,23 @@ void jalankanWaktuLuang(Player *p) {
     Outcome o;
     int s;
 
+#ifndef NO_V53
+    /* Perilaku asli dipertahankan (50% bertemu seseorang); sisanya kini kejadian cerita dari registry. */
+    if (p->umur >= 8 && acak(1, 100) <= 50) {
+        printf("\nDi hari ini, kamu berpapasan dengan seseorang di perjalanan!\n");
+        mulaiEncounter(p);
+        return;
+    }
+    if (storyHariAcak(p)) return;
+    printf("\nDi hari ini, kamu ");
+#else
     printf("\nDi hari ini, kamu ");
     if (p->umur >= 8 && acak(1, 100) <= 50) {
         printf("berpapasan dengan seseorang di perjalanan!\n");
         mulaiEncounter(p);
         return;
     }
+#endif
 
     o = tentukanOutcome(karmaEfektif(p), 0);
     s = acak(0, JUMLAH_STAT - 1);

@@ -38,6 +38,7 @@ void gfx_battle_status(int kondisi);
 void gfx_battle_end(void);
 void gfx_event(int type, int a, int b);
 void gfx_ending(int ending);
+void gfx_journal_sync(const char *teks, int panjang);   /* cermin jurnal untuk penampil di UI (read-only) */
 
 int  gx_printf(const char *fmt, ...);
 int  gx_pilih(int min, int max);
@@ -58,6 +59,7 @@ void gx_bersih(void);
 #define gfx_battle_end()              ((void)0)
 #define gfx_event(t,a,b)              ((void)0)
 #define gfx_ending(e)                 ((void)0)
+#define gfx_journal_sync(t,n)         ((void)0)
 #endif
 
 #endif

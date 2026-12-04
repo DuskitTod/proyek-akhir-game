@@ -344,7 +344,7 @@ def lights():
 
 # ============================================================ IKON 16x16
 ICON_NAMES = ["heart", "mind", "coin", "star", "energy", "karma", "potion_red", "potion_orange", "potion_green",
-              "sword", "armor", "amulet", "talk", "eye", "boots", "bag", "arrow", "skull", "lock"]
+              "sword", "armor", "amulet", "talk", "eye", "boots", "bag", "arrow", "skull", "lock", "potion_cyan", "potion_pink"]
 
 
 def icon(name):
@@ -362,7 +362,7 @@ def icon(name):
     elif name == "karma":
         E(2, 2, 13, 13, (236, 232, 240)); P([(8, 2), (13, 8), (8, 14), (8, 8)], (30, 24, 40)); E(5, 3, 10, 8, (236, 232, 240)); E(5, 8, 10, 13, (30, 24, 40))
     elif name.startswith("potion"):
-        col = {"potion_red": (220, 56, 70), "potion_orange": (240, 140, 44), "potion_green": (90, 200, 120)}[name]
+        col = {"potion_red": (220, 56, 70), "potion_orange": (240, 140, 44), "potion_green": (90, 200, 120), "potion_cyan": (70, 200, 230), "potion_pink": (236, 130, 190)}[name]
         R(6, 1, 9, 5, (200, 190, 170)); E(2, 5, 13, 15, col); R(6, 4, 9, 7, col); R(4, 8, 6, 9, shade(col, 1.6))
     elif name == "sword":
         c.limb((3, 13), (13, 3), 3, (214, 222, 238)); c.limb((2, 14), (5, 11), 3, (160, 110, 60)); c.limb((4, 8), (8, 12), 2, (230, 186, 70))

@@ -8,7 +8,7 @@ T = os.path.join(ROOT, "tests"); SMART = os.environ.get("SMART") == "1"; MODE = 
 def sh(cmd, **kw): return subprocess.run(cmd, shell=True, capture_output=True, text=True, **kw)
 
 def build_gfx():
-    r = sh(f"gcc -std=c99 -O1 -g -Wall -Wextra -DGFX -DGFX_TEST_FRONTEND {'-DNO_DUSKIT' if MODE == 'orig' else '-DGFX_DEBUG'} -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE "
+    r = sh(f"gcc -std=c99 -O1 -g -Wall -Wextra -DGFX -DGFX_TEST_FRONTEND {'-DNO_DUSKIT -DNO_V53' if MODE == 'orig' else '-DGFX_DEBUG'} -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE "
            f"-I{ROOT}/src -I{ROOT}/src/gfx -o {B}/gfx_head {ROOT}/src/*.c {ROOT}/src/gfx/gfx_bridge.c "
            f"{T}/headless_frontend.c -pthread")
     if r.returncode: print(r.stderr); sys.exit(1)
@@ -23,6 +23,9 @@ def orig_dir():
         a = 'Kamu membuka mata di tepi hutan. Tanpa ingatan, tanpa nama, tanpa harta.\\n'
         b = 'Desa terdekat terlihat samar di kejauhan.\\n\\n'
         assert a in g and b in g
+        t = '    printf("=== KISAH DI TANAH PERBATASAN ===\\n\\n");'
+        assert t in g
+        g = g.replace(t, '    printf("=== SYNTAX ODYSSEY ===\\n");\n    printf("THE FALLEN KNIGHT\'S SAGA\\n\\n");')
         g = g.replace(a, 'Kamu membuka mata di tepi hutan yang diselimuti kabut pekat. Tanpa ingatan, tanpa nama, tanpa harta.\\n')
         g = g.replace(b, 'Obor-obor desa terdekat berkedip lemah di kejauhan, dan di balik pepohonan sesuatu mengawasimu.\\n\\n')
         open(f"{d}/game.c", "w", encoding="utf-8").write(g)

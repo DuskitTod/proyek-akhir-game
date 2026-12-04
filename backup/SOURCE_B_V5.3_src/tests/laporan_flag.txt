@@ -1,0 +1,30 @@
+flag         diberi   syarat   kode-baca status
+HUTAN_MASUK  ya       -        -        penanda progres (diberi, belum dibaca; untuk Quest V5.4)
+HUTAN_DALAM  ya       -        -        penanda progres (diberi, belum dibaca; untuk Quest V5.4)
+PEDANG1      ya       ya       ya       AKTIF
+PEDANG2      ya       ya       ya       AKTIF
+PEDANG3      ya       ya       ya       AKTIF
+AKAR1        ya       ya       ya       AKTIF
+AKAR2        ya       ya       ya       AKTIF
+AKAR3        ya       ya       ya       AKTIF
+KERTAS1      ya       ya       ya       AKTIF
+KERTAS2      ya       ya       ya       AKTIF
+KERTAS3      ya       ya       ya       AKTIF
+KANTONG1     ya       ya       ya       AKTIF
+KANTONG2     ya       ya       ya       AKTIF
+KANTONG3     ya       ya       ya       AKTIF
+LANGKAH1     ya       ya       ya       AKTIF
+LANGKAH2     ya       ya       ya       AKTIF
+LANGKAH3     ya       ya       ya       AKTIF
+LENTERA1     ya       ya       ya       AKTIF
+LENTERA2     ya       ya       ya       AKTIF
+LENTERA3     ya       ya       ya       AKTIF
+BOS1         ya       -        -        penanda progres (diberi, belum dibaca; untuk Quest V5.4)
+BOS2         ya       -        -        penanda progres (diberi, belum dibaca; untuk Quest V5.4)
+BOS3         ya       -        -        penanda progres (diberi, belum dibaca; untuk Quest V5.4)
+KAWAN_DESA   ya       -        ya       AKTIF
+KAWAN_HUTAN  ya       -        ya       AKTIF
+KAWAN_PASAR  ya       -        ya       AKTIF
+LUKA_BERAT   ya       ya       -        AKTIF
+TENAR        ya       ya       -        AKTIF
+PENGEMBARA   ya       -        -        penanda progres (diberi, belum dibaca; untuk Quest V5.4)

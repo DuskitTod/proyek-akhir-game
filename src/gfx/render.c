@@ -3,12 +3,13 @@
 #include <math.h>
 #include "gfx_ui.h"
 #include "audio.h"
+#include "../version.h"
 
 static RenderTexture2D g_rt;
 
 void render_init(void) {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
-    InitWindow(1280, 720, "Kisah di Tanah Perbatasan");
+    InitWindow(1280, 720, GAME_TITLE);
     SetWindowMinSize(640, 360);
     SetExitKey(KEY_NULL);                 /* Esc dipakai untuk kembali/jeda, bukan keluar */
     SetTargetFPS(60);
@@ -43,21 +44,21 @@ static void draw_toast(float t) {
 }
 
 static void draw_pause(int sel) {
-    static const char *items[3] = {"Lanjutkan", "Menu Utama", "Keluar ke Desktop"};
+    static const char *items[4] = {"Lanjutkan", "Jurnal Perjalanan", "Menu Utama", "Keluar ke Desktop"};
     int i;
     DrawRectangle(0, 0, VW, VH, Fade(BLACK, 0.6f));
-    ui_panel(210, 110, 220, 120);
-    ui_text_center("JEDA", VW / 2, 120, ui_fs() * 2, C_GOLD);
-    for (i = 0; i < 3; i++) {
-        ui_text_center(items[i], VW / 2, 156 + i * 20, ui_fs(), i == sel ? C_GOLD : C_TEXT);
-        if (i == sel) ui_icon(ICO_ARROW, VW / 2 - ui_text_w(items[i], ui_fs()) / 2 - 20, 152 + i * 20);
+    ui_panel(200, 100, 240, 144);
+    ui_text_center("JEDA", VW / 2, 110, ui_fs() * 2, C_GOLD);
+    for (i = 0; i < 4; i++) {
+        ui_text_center(items[i], VW / 2, 146 + i * 20, ui_fs(), i == sel ? C_GOLD : C_TEXT);
+        if (i == sel) ui_icon(ICO_ARROW, VW / 2 - ui_text_w(items[i], ui_fs()) / 2 - 20, 142 + i * 20);
     }
 }
 
 int gfx_run(void) {
     enum { S_TITLE, S_GAME } state = S_TITLE;
     int paused = 0, pauseSel = 0, quit = 0;
-    float toastT = 0;
+    float toastT = 0; int jPress = 0;
     static GfxView v;   /* besar: jangan di stack */
 
     render_init();
@@ -72,6 +73,8 @@ int gfx_run(void) {
         Input in = ui_poll_input(), none = {0, 0, 0, 0, 0, 0};
         if (dt > 0.05f) dt = 0.05f;                  /* animasi tidak meloncat saat lag */
         if (IsKeyPressed(KEY_F11)) ToggleFullscreen();
+        jPress = IsKeyPressed(KEY_J);                      /* dibaca SEKALI per frame */
+        if (state == S_GAME && !paused) { if (jPress && !journal_ui_active()) { journal_ui_open(); jPress = 0; } }
         if (IsKeyPressed(KEY_M)) { audio_toggle_mute(); toastT = 1.6f; }
         if (IsKeyPressed(KEY_MINUS)) { audio_volume_step(-1); toastT = 1.6f; }
         if (IsKeyPressed(KEY_EQUAL)) { audio_volume_step(+1); toastT = 1.6f; }
@@ -87,18 +90,25 @@ int gfx_run(void) {
         } else {
             gfxb_snapshot(&v);
             if (paused) {
-                if (in.up)   pauseSel = (pauseSel + 2) % 3;
-                if (in.down) pauseSel = (pauseSel + 1) % 3;
+                if (in.up)   pauseSel = (pauseSel + 3) % 4;
+                if (in.down) pauseSel = (pauseSel + 1) % 4;
                 if (in.back) paused = 0;
                 else if (in.ok) {
                     if (pauseSel == 0) paused = 0;
-                    else if (pauseSel == 1) { gfxb_abort(); state = S_TITLE; paused = 0; title_reset(); }
+                    else if (pauseSel == 1) { paused = 0; journal_ui_open(); }
+                    else if (pauseSel == 2) { gfxb_abort(); state = S_TITLE; paused = 0; title_reset(); }
                     else quit = 1;
                 }
+            } else if (journal_ui_active()) {
+                paused = 0;                        /* jurnal: input hanya untuk penampil */
             } else if (in.back && !game_ui_cancel_option(&v)) { paused = 1; pauseSel = 0; in = none; }
             if (state == S_GAME) {
-                game_ui_update(&v, paused ? &none : &in, dt, paused);
-                render_begin(); game_ui_draw(&v); if (paused) draw_pause(pauseSel); draw_toast(toastT); render_end();
+                if (journal_ui_active()) {
+                    if (jPress) journal_ui_close(); else journal_ui_update(&in);
+                    in = none;
+                }
+                game_ui_update(&v, (paused || journal_ui_active()) ? &none : &in, dt, paused || journal_ui_active());
+                render_begin(); game_ui_draw(&v); if (paused) draw_pause(pauseSel); if (journal_ui_active()) journal_ui_draw(); draw_toast(toastT); render_end();
                 if (v.finished && !v.promptKind && !battle_ui_busy()) { gfxb_abort(); state = S_TITLE; title_reset(); }
             } else { render_begin(); title_draw(); draw_toast(toastT); render_end(); }
         }

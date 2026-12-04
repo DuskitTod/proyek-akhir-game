@@ -12,5 +12,6 @@ typedef enum {
 Outcome tentukanOutcome(int karma, int bonus);
 const char *namaOutcome(Outcome o);
 int deltaOutcome(Outcome o);
+int outcomeBagus(Outcome o);          /* 1 untuk dua tingkat teratas */
 
 #endif

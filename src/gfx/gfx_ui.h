@@ -56,7 +56,7 @@ enum { SPR_HERO, SPR_SERIGALA, SPR_BANDIT, SPR_BERUANG, SPR_PEDAGANG, SPR_ALFA, 
 enum { BG_TITLE, BG_VILLAGE, BG_FOREST, BG_SHOP, BG_SMITH, BG_B_FOREST, BG_B_ROAD, BG_B_CLIFF, BG_B_VOID, BG_END_BAD, BG_END_GOOD, BG_COUNT };
 enum { FX_SLASH, FX_CLAW, FX_FIRE, FX_HEAL, FX_BLACKHOLE, FX_COUNT };
 enum { ICO_HEART, ICO_MIND, ICO_COIN, ICO_STAR, ICO_ENERGY, ICO_KARMA, ICO_POTION_R, ICO_POTION_O, ICO_POTION_G,
-       ICO_SWORD, ICO_ARMOR, ICO_AMULET, ICO_TALK, ICO_EYE, ICO_BOOTS, ICO_BAG, ICO_ARROW, ICO_SKULL, ICO_LOCK };
+       ICO_SWORD, ICO_ARMOR, ICO_AMULET, ICO_TALK, ICO_EYE, ICO_BOOTS, ICO_BAG, ICO_ARROW, ICO_SKULL, ICO_LOCK, ICO_POTION_C, ICO_POTION_P };
 typedef enum { ANIM_IDLE, ANIM_WINDUP, ANIM_STRIKE, ANIM_HURT, ANIM_DEAD } AnimState;
 
 typedef struct {
@@ -119,6 +119,13 @@ int  battle_ui_busy(void);
 void battle_ui_update(const GfxView *v, float dt, int paused);
 void battle_ui_draw(const GfxView *v, MenuState *m, int menuActive, int promptReady);
 void battle_ui_draw_overlay(const GfxView *v);   /* spanduk boss, kilat merah, dll. (paling atas) */
+
+/* ---------------- journal_ui.c ---------------- */
+void journal_ui_open(void);
+void journal_ui_close(void);
+int  journal_ui_active(void);
+void journal_ui_update(const Input *in);
+void journal_ui_draw(void);
 
 /* ---------------- scene_ui.c ---------------- */
 void game_ui_reset(void);

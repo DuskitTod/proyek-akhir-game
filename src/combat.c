@@ -4,6 +4,7 @@
 #include "outcome.h"
 #include "util.h"
 #include "gfx.h"
+#include "story.h"
 
 typedef enum { TARGET_MUSUH, TARGET_PEDAGANG, TARGET_BOSS } JenisTarget;
 typedef enum { KONDISI_NORMAL, KONDISI_TERLUKA, KONDISI_SAKIT, KONDISI_KESULITAN } Kondisi;
@@ -79,7 +80,11 @@ static int serang(Player *p, Target *t, int assessed) {
         ubahKarma(p, -10);
         return 1;
     }
+#ifndef NO_V53
+    dmg = acak(8, 14) + efekEq(p, EQ_PEDANG) + 3 * jalurTier(p, JALUR_PEDANG) + (p->buffDmg ? 6 : 0);   /* perk jalur Pedang */
+#else
     dmg = acak(8, 14) + efekEq(p, EQ_PEDANG) + (p->buffDmg ? 6 : 0);
+#endif
     if (assessed && (t->kondisi == KONDISI_TERLUKA || t->kondisi == KONDISI_SAKIT)) {
         dmg += 6; /* bonus dari hasil Assessment */
         printf("Kamu menyerang celah kelemahannya!\n");
@@ -100,6 +105,10 @@ static int serang(Player *p, Target *t, int assessed) {
 static int negosiasi(Player *p, Target *t, int assessed) {
     /* Assessment pada pedagang yang kesulitan memberi bonus peluang */
     int bonus = (assessed && t->kondisi == KONDISI_KESULITAN) ? 20 : 0;
+#ifndef NO_V53
+    if (t->jenis == TARGET_PEDAGANG) bonus += 3 * jalurTier(p, JALUR_KANTONG);   /* perk jalur Kantong */
+    bonus += storyBonusUmum(p);
+#endif
     Outcome o = tentukanOutcome(karmaEfektif(p), bonus);
     int untung;
     gfx_event(GFX_EV_TALK, 0, 0);
@@ -132,7 +141,11 @@ static int kabur(Player *p, Target *t) {
         printf("Tidak ada jalan kabur dari %s!\n", t->nama);
         return 0;
     }
+#ifndef NO_V53
+    if (tentukanOutcome(karmaEfektif(p), storyBonusUmum(p) + 15 * jalurTier(p, JALUR_LANGKAH) + (punyaFlag(p, FLG_KAWAN_HUTAN) ? KAWAN_HUTAN_KABUR : 0)) <= OUT_NETRAL) {
+#else
     if (tentukanOutcome(karmaEfektif(p), 0) <= OUT_NETRAL) {
+#endif
         gfx_event(GFX_EV_FLEE, 0, 0);
         printf("Kamu berhasil kabur.\n");
         return 1;
@@ -237,6 +250,9 @@ void mulaiBoss(Player *p, int tingkat) {
         printf("Kamu mengalahkan %s!\n", t.nama);
         ubahStat(p, STAT_REPUTASI, 10);
         ubahStat(p, STAT_KEKAYAAN, 10);
+#ifndef NO_V53
+        storyBossKalah(p, tingkat);
+#endif
     }
     gfx_battle_end();
 }

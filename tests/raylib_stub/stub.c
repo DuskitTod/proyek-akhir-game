@@ -5,6 +5,7 @@
 #include <stdarg.h>
 #include <math.h>
 #include <sys/stat.h>
+#include <unistd.h>
 #include "raylib.h"
 
 static FILE *dump = NULL; static long frame = 0, maxFrames = 2000; static int inTex = 0, blend = 0, period = 9;
@@ -31,7 +32,7 @@ void BeginTextureMode(RenderTexture2D t) { (void)t; inTex = 1; drawCalls = 0;
     dumping = dump && ((dumpEvery && frame % dumpEvery == 0) || (dumpFrom >= 0 && frame >= dumpFrom && frame <= dumpTo));
     if (dumping) fprintf(dump, "F %ld\n", frame); }
 void EndTextureMode(void) { inTex = 0; if (drawCalls > maxCalls) maxCalls = drawCalls; }
-void BeginDrawing(void) {} void EndDrawing(void) { frame++; }
+void BeginDrawing(void) {} void EndDrawing(void) { frame++; usleep(1000); /* pacing ~1ms/frame: beri waktu thread game */ }
 void ClearBackground(Color c) { (void)c; }
 void BeginBlendMode(int m) { blend = m; } void EndBlendMode(void) { blend = 0; }
 Texture2D LoadTexture(const char *f) {
@@ -67,6 +68,7 @@ const char *TextFormat(const char *fmt, ...) { static char buf[8][512]; static i
 bool IsKeyPressed(int key) {
     if (key == KEY_ENTER) return frame > 0 && frame % period == 0;
     if (key == KEY_DOWN)  return frame % (period * 7) == period * 3;
+    if (key == KEY_J) return getenv("KP_J_AT") && frame == atol(getenv("KP_J_AT"));
     if (key == KEY_ESCAPE) return getenv("KP_ESC_AT") && frame == atol(getenv("KP_ESC_AT"));
     return false;
 }

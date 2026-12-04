@@ -1,0 +1,45 @@
+##### V52 strategi=hati
+runs 1000  macet 0  langkah rata2 328 maks 767  buku rata2 50230 maks 80322
+ending 1  Tubuh yang Menyerah            651
+ending 2  Pikiran yang Runtuh            0
+ending 3  Jatuh dan Terlupakan           103
+ending 4  Hidup Mandiri Seimbang         0
+ending 5  Membaur Menjadi Rakyat Biasa   39
+ending 6  Hidup Panjang yang Biasa       32
+ending 7  Pedang yang Menjaga            7
+ending 8  Tangan yang Menyembuhkan       65
+ending 9  Kitab untuk Generasi           85
+ending 10 Pasar yang Hidup               3
+ending 11 Jejak yang Tak Hilang          11
+ending 12 Nyala yang Tak Padam           4
+umur akhir rata2 83.5 | stat akhir rata2: Kes 23.8 Men 99.4 Emas 77.3 Rep 97.8
+##### V52 strategi=belanja
+runs 1000  macet 0  langkah rata2 457 maks 657  buku rata2 59194 maks 73124
+ending 1  Tubuh yang Menyerah            0
+ending 2  Pikiran yang Runtuh            0
+ending 3  Jatuh dan Terlupakan           138
+ending 4  Hidup Mandiri Seimbang         0
+ending 5  Membaur Menjadi Rakyat Biasa   127
+ending 6  Hidup Panjang yang Biasa       482
+ending 7  Pedang yang Menjaga            6
+ending 8  Tangan yang Menyembuhkan       65
+ending 9  Kitab untuk Generasi           157
+ending 10 Pasar yang Hidup               4
+ending 11 Jejak yang Tak Hilang          11
+ending 12 Nyala yang Tak Padam           10
+umur akhir rata2 99.7 | stat akhir rata2: Kes 83.2 Men 99.6 Emas 23.2 Rep 99.1
+##### V52 strategi=acak
+runs 1000  macet 0  langkah rata2 306 maks 667  buku rata2 46390 maks 82180
+ending 1  Tubuh yang Menyerah            865
+ending 2  Pikiran yang Runtuh            0
+ending 3  Jatuh dan Terlupakan           82
+ending 4  Hidup Mandiri Seimbang         0
+ending 5  Membaur Menjadi Rakyat Biasa   6
+ending 6  Hidup Panjang yang Biasa       6
+ending 7  Pedang yang Menjaga            3
+ending 8  Tangan yang Menyembuhkan       14
+ending 9  Kitab untuk Generasi           24
+ending 10 Pasar yang Hidup               0
+ending 11 Jejak yang Tak Hilang          0
+ending 12 Nyala yang Tak Padam           0
+umur akhir rata2 74.3 | stat akhir rata2: Kes 9.2 Men 99.6 Emas 75.4 Rep 98.2

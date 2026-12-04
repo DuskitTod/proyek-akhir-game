@@ -38,6 +38,8 @@ static const Player *att = NULL;
 static char partial[GFXB_LINE]; static int partialLen = 0;
 static int sceneStack[8]; static int sp = 0;
 static int trace = 0, parity = 0;
+#define JBUF 98304
+static char jbuf[JBUF]; static int jlen = 0; static unsigned jserial = 0;
 
 /* ---------- util internal (semua dipanggil dengan M terkunci) ---------- */
 
@@ -194,7 +196,13 @@ int gx_printf(const char *fmt, ...) {
         if (c == '\n') { partial[partialLen] = '\0'; add_line_locked(partial); partialLen = 0; continue; }
         if (c == '\t') c = ' ';
         partial[partialLen++] = c;
-        if (partialLen >= GFXB_LINE - 1) { partial[partialLen] = '\0'; add_line_locked(partial); partialLen = 0; }
+        if (partialLen >= GFXB_LINE - 1) {   /* baris terlalu panjang: patahkan di spasi terakhir, jangan memotong kata */
+            int cut = partialLen, k;
+            for (k = partialLen - 1; k > GFXB_LINE / 3; k--) if (partial[k] == ' ') { cut = k; break; }
+            partial[cut] = '\0'; add_line_locked(partial);
+            k = cut < partialLen && partial[cut] == '\0' ? cut + 1 : cut;
+            { int rest = partialLen - k; if (rest > 0) memmove(partial, partial + k, (size_t)rest); partialLen = rest > 0 ? rest : 0; }
+        }
     }
     snap_player_locked();
     pthread_mutex_unlock(&M);
@@ -299,6 +307,19 @@ void gfx_event(int type, int a, int b) {
     pthread_mutex_unlock(&M);
 }
 
+void gfx_journal_sync(const char *teks, int panjang) {
+    int off = 0;
+    pthread_mutex_lock(&M);
+    if (!teks || panjang <= 0) { jlen = 0; jbuf[0] = 0; jserial++; pthread_mutex_unlock(&M); return; }
+    if (panjang >= JBUF) {                       /* simpan ekor terbaru, mulai dari awal baris */
+        off = panjang - (JBUF - 1);
+        while (off < panjang && teks[off] != '\n') off++;
+        if (off < panjang) off++;
+    }
+    jlen = panjang - off; memcpy(jbuf, teks + off, (size_t)jlen); jbuf[jlen] = 0; jserial++;
+    pthread_mutex_unlock(&M);
+}
+
 void gfx_ending(int e) {
     gfx_scene_set(GFX_SC_ENDING);
     pthread_mutex_lock(&M);
@@ -323,6 +344,7 @@ int gfxb_start(void) {
     pthread_mutex_lock(&M);
     memset(&V, 0, sizeof V);
     V.enemyStatus = -1;
+    jlen = 0; jbuf[0] = 0; jserial++;
     V.running = 1;
     att = NULL; partialLen = 0; sp = 0; evPending = 0; answerReady = 0; abortFlag = 0;
     trace  = getenv("KP_TRACE")  != NULL;
@@ -380,4 +402,15 @@ void gfxb_abort(void) {
     abortFlag = 0;
     V.running = 0;
     pthread_mutex_unlock(&M);
+}
+
+int gfxb_journal_get(char *dst, int cap, unsigned *serial) {
+    int n;
+    if (!dst || cap <= 0) return 0;
+    pthread_mutex_lock(&M);
+    n = jlen < cap - 1 ? jlen : cap - 1;
+    memcpy(dst, jbuf, (size_t)n); dst[n] = 0;
+    if (serial) *serial = jserial;
+    pthread_mutex_unlock(&M);
+    return n;
 }

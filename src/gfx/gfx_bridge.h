@@ -32,6 +32,8 @@ void gfxb_snapshot(GfxView *out);
 void gfxb_answer(int n);               /* jawab prompt aktif */
 int  gfxb_event_peek(GfxEvent *e);     /* 1 bila ada animasi yang ditunggu logika */
 void gfxb_event_done(void);
-void gfxb_abort(void);                 /* hentikan & join thread (aman dipanggil kapan saja) */
+void gfxb_abort(void);
+/* Jurnal: salin ke dst (maks cap-1 byte, NUL-terminated); kembalikan panjang. serial naik tiap jurnal berubah. */
+int  gfxb_journal_get(char *dst, int cap, unsigned *serial);                 /* hentikan & join thread (aman dipanggil kapan saja) */
 
 #endif

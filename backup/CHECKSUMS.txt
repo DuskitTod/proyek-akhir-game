@@ -1,0 +1,2 @@
+1677596bb0910e5a298b267d4a40e98d3ce608d0832f2c94691af376f2ab8fa4  SOURCE_A_kisah-tanah-perbatasan.zip
+efbc90c3dc55652e0d79e87c08d44a06e63cc5f8f54b53a22e71db85fef1b82a  SOURCE_B_V5.3.zip
